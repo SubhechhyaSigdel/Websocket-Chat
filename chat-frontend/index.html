@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>WebSocket Chat</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Login -->
+    <div id="login-view" class="view">
+      <div class="card">
+        <h2>Login</h2>
+
+        <form onsubmit="login(event)">
+          <input type="text" id="login-email" placeholder="Email" />
+          <input type="password" id="login-password" placeholder="Password" />
+          <button>Login</button>
+        </form>
+
+        <p>
+          Don't have an account?
+          <span class="link" onclick="goRegister()">Register</span>
+        </p>
+        <span id="login-error"></span>
+      </div>
+    </div>
+
+    <!-- Register -->
+    <div id="register-view" class="view hidden">
+      <div class="card">
+        <h2>Register</h2>
+        <form onsubmit="register(event)">
+          <input type="text" id="reg-name" placeholder="Name" />
+          <input type="email" id="reg-email" placeholder="Email" />
+          <input type="password" id="reg-password" placeholder="Password" />
+          <button>Register</button>
+        </form>
+
+        <p>
+          Already have an account?
+          <span class="link" onclick="goLogin()">Login</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Chat -->
+    <div id="chat-view" class="view hidden">
+      <div class="chat-card">
+        <div class="chat-header">
+          <span id="username-display" class="chat-username">User</span>
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <ul id="messages" class="messages-box"></ul>
+
+        <form class="message-box" onsubmit="sendMessage(event)">
+          <input
+            type="text"
+            id="message-input"
+            placeholder="Type a message..."
+            autocomplete="off" />
+          <button>Send</button>
+        </form>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
