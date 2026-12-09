@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     secret_key:str
     algorithm:str
     expiration_time:int
+    cors_origins:str = "*"
 
     class Config():
         env_file = ".env"
