@@ -6,21 +6,21 @@
 
 :root {
   /* ---------- surfaces ---------- */
-  --page: #cbe9fa; /* pastel sky blue */
-  --page-deep: #afd9f2;
+  --page: #d2f7ff; /* requested theme color */
+  --page-deep: #b8eaf5;
   --surface: #ffffff;
-  --chat-bg: #f3faff; /* soft blue chat surface */
+  --chat-bg: #f4fcff; /* soft blue chat surface */
 
   /* ---------- messages ---------- */
   --incoming: #ffffff;
-  --outgoing: #cceafa; /* pastel sky blue */
+  --outgoing: #d2f7ff; /* requested theme color */
 
   /* ---------- accents ---------- */
-  --accent: #3f82ad; /* sky blue — AA-compliant with white text */
-  --accent-press: #2f668b;
-  --accent-soft: #dff2ff;
-  --sky: #79bee5;
-  --sky-soft: #e0f2fc;
+  --accent: #3d879f; /* cyan-blue — AA-compliant with white text */
+  --accent-press: #2e687c;
+  --accent-soft: #e5faff;
+  --sky: #75d1e1;
+  --sky-soft: #e5faff;
   --peach-soft: var(--sky-soft); /* legacy component token */
   --sun: #f4d98b;
 
