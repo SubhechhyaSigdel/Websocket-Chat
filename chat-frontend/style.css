@@ -1,46 +1,84 @@
 /* ============================================================
    Connect — playful pastel design system
-   lavender page · white app surface · warm-white incoming
-   soft-lilac outgoing · vibrant purple accent · peach highlight
+   pastel sky-blue page · white app surface · cool-white incoming
+   sky-blue outgoing · blue accent · soft cloud highlight
    ============================================================ */
 
 :root {
-  /* surfaces */
-  --page: #b9acea;
-  --page-deep: #a99ae6;
+  /* ---------- surfaces ---------- */
+  --page: #cbe9fa; /* pastel sky blue */
+  --page-deep: #afd9f2;
   --surface: #ffffff;
-  --chat-bg: #f7f5fe; /* very light lavender chat area */
+  --chat-bg: #f3faff; /* soft blue chat surface */
 
-  /* messages */
-  --incoming: #fffdf9; /* warm white */
-  --outgoing: #e9e2fc; /* soft lilac */
+  /* ---------- messages ---------- */
+  --incoming: #ffffff;
+  --outgoing: #cceafa; /* pastel sky blue */
 
-  /* accents */
-  --accent: #8056e8;
-  --accent-press: #6b43d6;
-  --accent-soft: #f1edfe;
-  --peach: #ff8f6b;
-  --peach-soft: #ffe7de;
-  --sun: #ffd666;
+  /* ---------- accents ---------- */
+  --accent: #3f82ad; /* sky blue — AA-compliant with white text */
+  --accent-press: #2f668b;
+  --accent-soft: #dff2ff;
+  --sky: #79bee5;
+  --sky-soft: #e0f2fc;
+  --peach-soft: var(--sky-soft); /* legacy component token */
+  --sun: #f4d98b;
 
-  /* text */
-  --ink: #2c2440; /* deep charcoal-purple */
-  --ink-2: #4a4265;
-  --muted: #756e91; /* muted lavender-gray (AA on white) */
-  --line: #ece7f8;
+  /* ---------- text ---------- */
+  --ink: #243342; /* deep blue charcoal */
+  --ink-2: #4b6070;
+  --muted: #718596; /* cool gray-blue */
+  --line: #dcecf5;
+  --line-strong: #c1ddeb; /* card hairline */
 
-  /* status */
+  /* ---------- status ---------- */
   --ok: #3bb27a;
   --ok-ink: #1f7d55; /* AA-compliant green for status text */
   --ok-soft: #e3f6ed;
   --warn: #e8973f;
   --danger: #e8623f;
-  --sys-pill: #f3effd;
-  --sys-ink: #6a6188;
+  --sys-pill: #edf7fc;
+  --sys-ink: #617989;
 
-  --radius: 20px;
-  --shadow: 0 24px 60px rgba(58, 40, 120, 0.28);
-  --shadow-soft: 0 6px 20px rgba(58, 40, 120, 0.12);
+  /* ---------- spacing scale (4px base) ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 40px;
+
+  /* ---------- radii ---------- */
+  --r-card: 24px;
+  --r-panel: 16px;
+  --r-field: 13px;
+  --r-bubble: 18px;
+  --r-tail: 6px; /* flattened corner at run start / tail */
+  --r-input: 22px;
+  --r-pill: 999px;
+
+  /* ---------- shadows ---------- */
+  --shadow-card: 0 1px 2px rgba(47, 97, 129, 0.05),
+    0 14px 34px rgba(47, 97, 129, 0.12), 0 30px 74px rgba(47, 97, 129, 0.16);
+  --shadow-soft: 0 7px 22px rgba(47, 97, 129, 0.14);
+  --shadow-lift: 0 14px 32px rgba(47, 97, 129, 0.18);
+
+  /* ---------- component heights ---------- */
+  --header-h: 78px;
+  --composer-h: 96px;
+  --btn-h: 44px;
+
+  /* ---------- avatars ---------- */
+  --av-header: 38px;
+  --av-run: 30px;
+
+  /* ---------- type ---------- */
+  --fs-msg: clamp(16px, 0.4vw + 15px, 17px);
+
+  /* ---------- message bubble bounds ---------- */
+  --bubble-max: min(74%, 680px); /* keeps wide desktop conversations compact */
 
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto,
     "Helvetica Neue", Arial, sans-serif;
@@ -62,8 +100,15 @@ body {
   font-family: var(--font);
   color: var(--ink);
   background:
-    radial-gradient(rgba(255, 255, 255, 0.35) 1.5px, transparent 1.6px) 0 0 /
-      26px 26px,
+    /* soft tonal lift toward the top for depth */
+    radial-gradient(
+      130% 95% at 50% 0%,
+      rgba(255, 255, 255, 0.22),
+      rgba(255, 255, 255, 0) 62%
+    ),
+    /* smaller, dimmer dot grid */
+    radial-gradient(rgba(255, 255, 255, 0.46) 1px, transparent 1.1px) 0 0 /
+      24px 24px,
     linear-gradient(160deg, var(--page) 0%, var(--page-deep) 100%);
   background-attachment: fixed;
   min-height: 100vh;
@@ -82,28 +127,28 @@ body {
 .brand {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--sp-3);
 }
 
 .brand-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
   background: var(--accent);
   color: #fff;
   display: grid;
   place-items: center;
-  box-shadow: 0 4px 12px rgba(128, 86, 232, 0.4);
+  box-shadow: 0 5px 14px rgba(79, 145, 191, 0.3);
 }
 
 .brand-mark svg {
-  width: 18px;
-  height: 18px;
+  width: 19px;
+  height: 19px;
 }
 
 .brand-name {
-  font-weight: 800;
-  font-size: 17px;
+  font-weight: 750;
+  font-size: 18px;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
@@ -129,7 +174,7 @@ body {
 .btn-primary {
   background: var(--accent);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(128, 86, 232, 0.32);
+  box-shadow: 0 8px 20px rgba(79, 145, 191, 0.28);
 }
 
 .btn-primary:hover {
@@ -145,8 +190,8 @@ body {
 .btn-ghost {
   background: transparent;
   color: var(--muted);
-  border-radius: 10px;
-  padding: 9px 14px;
+  border-radius: var(--r-pill);
+  padding: var(--sp-2) var(--sp-4);
 }
 
 .btn-ghost:hover {
@@ -188,9 +233,9 @@ body {
   width: 100%;
   max-width: 410px;
   background: var(--surface);
-  border-radius: 26px;
+  border-radius: var(--r-card);
   padding: 34px 32px 30px;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-card);
   animation: rise 0.4s ease both;
 }
 
@@ -232,8 +277,8 @@ body {
   width: 100%;
   padding: 12px 14px;
   border: 1.5px solid var(--line);
-  border-radius: 13px;
-  background: #fbfaff;
+  border-radius: var(--r-field);
+  background: #f8fcff;
   outline: none;
   transition:
     border-color 0.15s ease,
@@ -242,17 +287,17 @@ body {
 }
 
 .input::placeholder {
-  color: #a9a3be;
+  color: #9ab0bd;
 }
 
 .input:hover {
-  border-color: #ddd4f7;
+  border-color: #d3e5ef;
 }
 
 .input:focus {
   border-color: var(--accent);
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(128, 86, 232, 0.15);
+  box-shadow: 0 0 0 4px rgba(79, 145, 191, 0.16);
 }
 
 .auth-switch {
@@ -267,7 +312,7 @@ body {
   align-items: center;
   gap: 8px;
   background: var(--peach-soft);
-  color: #b04a2c;
+  color: #3f789f;
   border-radius: 12px;
   padding: 10px 13px;
   font-size: 13.5px;
@@ -323,15 +368,16 @@ body {
 .app-view {
   display: grid;
   place-items: center;
-  padding: 22px 16px;
+  padding: clamp(20px, 4vh, 32px);
 }
 
 .app {
-  width: min(1080px, 100%);
-  height: min(880px, calc(100vh - 44px));
+  width: min(1080px, calc(100vw - 64px));
+  height: min(760px, calc(100dvh - 64px));
   background: var(--surface);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -343,8 +389,9 @@ body {
 .app-header {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 13px 18px;
+  gap: var(--sp-4);
+  height: var(--header-h);
+  padding: 0 clamp(20px, 3vw, 32px);
   background: var(--surface);
   border-bottom: 1px solid var(--line);
   flex: none;
@@ -363,9 +410,9 @@ body {
 }
 
 #me-avatar {
-  width: 36px;
-  height: 36px;
-  font-size: 15px;
+  width: var(--av-header);
+  height: var(--av-header);
+  font-size: 16px;
   background: var(--accent);
 }
 
@@ -430,7 +477,7 @@ body {
 .messages-box {
   flex: 1;
   margin: 0;
-  padding: 20px 22px 8px;
+  padding: clamp(20px, 3vw, 32px) clamp(28px, 3.2vw, 36px) var(--sp-3);
   overflow-y: auto;
   list-style: none;
   display: flex;
@@ -442,9 +489,9 @@ body {
 
 .message-row {
   display: flex;
-  gap: 9px;
-  max-width: 78%;
-  margin-top: 10px;
+  gap: var(--sp-2);
+  max-width: var(--bubble-max);
+  margin-top: var(--sp-5); /* clear separation between speaker groups */
 }
 
 .message-row:first-child {
@@ -461,10 +508,10 @@ body {
 }
 
 .avatar-run {
-  width: 30px;
-  height: 30px;
+  width: var(--av-run);
+  height: var(--av-run);
   font-size: 13px;
-  margin-top: 18px; /* aligns with the bubble, under the name label */
+  margin-top: 20px; /* aligns with the bubble, under the name label */
   background: var(--accent);
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9); /* crisp ring on the lavender surface */
 }
@@ -493,10 +540,10 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
-  color: #6b43d6; /* darker purple — AA contrast on the chat surface */
-  margin: 0 4px 3px;
+  color: var(--accent);
+  margin: 0 4px 4px;
 }
 
 .sender-name .avatar {
@@ -508,10 +555,10 @@ body {
 /* bubbles */
 
 .message {
-  padding: 9px 14px;
-  border-radius: 18px;
-  font-size: 15px;
-  line-height: 1.45;
+  padding: 10px 16px;
+  border-radius: var(--r-bubble);
+  font-size: var(--fs-msg);
+  line-height: 1.5;
   word-wrap: break-word;
   white-space: pre-wrap;
   max-width: 100%;
@@ -521,47 +568,47 @@ body {
 .message-row.own .message {
   background: var(--outgoing);
   color: var(--ink);
-  box-shadow: 0 1px 2px rgba(58, 40, 120, 0.08);
+  box-shadow: 0 2px 5px rgba(47, 97, 129, 0.08);
 }
 
 .message-row.other .message {
   background: var(--incoming);
   color: var(--ink);
-  box-shadow: 0 1px 3px rgba(58, 40, 120, 0.1);
+  box-shadow: 0 2px 5px rgba(47, 97, 129, 0.09);
 }
 
 /* Corner shaping: flat corner where a run starts (next to the avatar/name)
    and where it ends (toward the next speaker). Middle messages stay fully
    rounded. `last-of-run` is added retroactively when the run ends. */
 .message-row:not(.grouped).other .message {
-  border-top-left-radius: 6px;
+  border-top-left-radius: var(--r-tail);
 }
 
 .message-row:not(.grouped).own .message {
-  border-top-right-radius: 6px;
+  border-top-right-radius: var(--r-tail);
 }
 
 .message-row.last-of-run.other .message {
-  border-bottom-left-radius: 6px;
+  border-bottom-left-radius: var(--r-tail);
 }
 
 .message-row.last-of-run.own .message {
-  border-bottom-right-radius: 6px;
+  border-bottom-right-radius: var(--r-tail);
 }
 
 .message-time {
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--muted);
-  margin: 3px 6px 0;
+  margin: var(--sp-1) 6px 0;
 }
 
 /* system events: small centered pills */
 
 .system-msg {
   align-self: center;
-  margin: 12px 0 4px;
-  padding: 5px 13px;
-  border-radius: 999px;
+  margin: var(--sp-4) 0 var(--sp-1);
+  padding: var(--sp-1) var(--sp-4);
+  border-radius: var(--r-pill);
   background: var(--sys-pill);
   color: var(--sys-ink);
   font-size: 12.5px;
@@ -580,7 +627,7 @@ body {
 }
 
 .system-msg.sys-leave {
-  background: #f1eef8;
+  background: #eff6fa;
   color: var(--muted);
 }
 
@@ -588,16 +635,16 @@ body {
 
 .typing-indicator {
   position: absolute;
-  left: 22px;
-  bottom: 86px;
+  left: var(--sp-7); /* matches message-area side padding */
+  bottom: calc(var(--composer-h) + var(--sp-3));
   z-index: 5;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--sp-2);
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 8px 15px;
+  border-radius: var(--r-pill);
+  padding: var(--sp-2) var(--sp-4);
   box-shadow: var(--shadow-soft);
   font-size: 12.5px;
   font-weight: 500;
@@ -631,8 +678,8 @@ body {
 
 .jump-btn {
   position: absolute;
-  right: 18px;
-  bottom: 86px;
+  right: var(--sp-6);
+  bottom: calc(var(--composer-h) + var(--sp-3));
   z-index: 6;
   display: inline-flex;
   align-items: center;
@@ -643,8 +690,8 @@ body {
   color: #fff;
   background: var(--ink);
   border: none;
-  border-radius: 999px;
-  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  padding: var(--sp-2) var(--sp-4);
   cursor: pointer;
   box-shadow: var(--shadow-soft);
   animation: msg-in 0.2s ease both;
@@ -666,14 +713,14 @@ body {
 
 .empty-state {
   position: absolute;
-  inset: 0 0 82px;
+  inset: 0 0 calc(var(--composer-h) + var(--sp-2));
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 6px;
-  padding: 0 28px;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-7);
   pointer-events: none;
 }
 
@@ -697,15 +744,16 @@ body {
   flex: none;
   display: flex;
   align-items: flex-end;
-  gap: 8px;
-  padding: 13px 16px 15px;
+  gap: var(--sp-3);
+  min-height: var(--composer-h);
+  padding: 18px clamp(20px, 3.2vw, 36px);
   background: var(--surface);
   border-top: 1px solid var(--line);
 }
 
 .icon-btn {
-  width: 42px;
-  height: 42px;
+  width: var(--btn-h);
+  height: var(--btn-h);
   flex: none;
   display: grid;
   place-items: center;
@@ -728,34 +776,40 @@ body {
 .composer-input {
   flex: 1;
   font: inherit;
-  font-size: 15px;
+  font-size: 16px; /* prevents iOS focus zoom */
   color: var(--ink);
   resize: none;
-  border: 1.5px solid var(--line);
-  border-radius: 21px;
-  background: #fbfaff;
-  padding: 11px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--r-input);
+  background: #f2f9fd; /* subtle contrast against the white composer */
+  padding: 11px var(--sp-5);
+  min-height: var(--btn-h);
   max-height: 132px;
   outline: none;
-  line-height: 1.4;
+  line-height: 1.45;
   transition:
     border-color 0.15s ease,
+    background 0.15s ease,
     box-shadow 0.15s ease;
 }
 
 .composer-input::placeholder {
-  color: #a9a3be;
+  color: #8b9eab;
+}
+
+.composer-input:hover {
+  border-color: var(--line-strong);
 }
 
 .composer-input:focus {
   border-color: var(--accent);
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(128, 86, 232, 0.14);
+  box-shadow: 0 0 0 4px rgba(79, 145, 191, 0.16);
 }
 
 .send-btn {
-  width: 42px;
-  height: 42px;
+  width: var(--btn-h);
+  height: var(--btn-h);
   flex: none;
   display: grid;
   place-items: center;
@@ -764,7 +818,7 @@ body {
   background: var(--accent);
   color: #fff;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(128, 86, 232, 0.35);
+  box-shadow: 0 6px 16px rgba(79, 145, 191, 0.3);
   transition:
     background 0.15s ease,
     transform 0.15s ease,
@@ -786,7 +840,7 @@ body {
 }
 
 .send-btn:disabled {
-  background: #ded8f2;
+  background: #d9eaf3;
   box-shadow: none;
   cursor: default;
 }
@@ -814,7 +868,7 @@ body {
   padding: 10px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--r-panel);
   box-shadow: var(--shadow-soft);
   animation: rise 0.18s ease both;
 }
@@ -864,7 +918,34 @@ body {
 
 /* ---------- responsive ---------- */
 
-@media (max-width: 720px) {
+/* Tablet: use more of the available width, tighter outer margins */
+@media (max-width: 1023px) {
+  .app-view {
+    padding: var(--sp-4); /* 16px margins */
+  }
+
+  .app {
+    width: min(1080px, calc(100vw - 32px));
+    height: min(760px, calc(100dvh - 32px));
+  }
+
+  .messages-box {
+    padding: var(--sp-5) var(--sp-7) var(--sp-3); /* 20 / 30 / 12 */
+  }
+
+  .message-row {
+    max-width: 75%;
+  }
+}
+
+/* Mobile: full-screen app, no card margins */
+@media (max-width: 700px) {
+  :root {
+    --header-h: 64px;
+    --composer-h: calc(76px + env(safe-area-inset-bottom));
+    --bubble-max: 86%;
+  }
+
   .app-view {
     padding: 0;
   }
@@ -874,11 +955,12 @@ body {
     height: 100vh;
     height: 100dvh;
     border-radius: 0;
+    border: none;
   }
 
   .app-header {
-    padding: 11px 13px;
-    gap: 10px;
+    padding: 0 var(--sp-4);
+    gap: var(--sp-3);
   }
 
   .app-header .brand-name {
@@ -886,20 +968,34 @@ body {
   }
 
   .messages-box {
-    padding: 16px 13px 8px;
+    padding: var(--sp-4) var(--sp-4) var(--sp-2);
   }
 
   .message-row {
-    max-width: 86%;
+    max-width: var(--bubble-max);
+  }
+
+  .typing-indicator {
+    left: var(--sp-4);
+  }
+
+  .jump-btn {
+    right: var(--sp-4);
   }
 
   .composer {
-    padding: 11px 11px calc(11px + env(safe-area-inset-bottom));
-    gap: 6px;
+    min-height: 76px;
+    padding: var(--sp-3) var(--sp-4)
+      calc(var(--sp-3) + env(safe-area-inset-bottom));
+    gap: var(--sp-2);
   }
 
   .empty-state {
-    inset: 0 0 78px;
+    padding: 0 var(--sp-5);
+  }
+
+  .empty-state p {
+    font-size: 13.5px;
   }
 
   .emoji-picker {

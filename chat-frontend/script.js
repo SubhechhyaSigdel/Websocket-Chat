@@ -534,13 +534,16 @@ function sendMessage(event) {
 
 /* ---------------- playful helpers ---------------- */
 
-// Deterministic pastel hue per name, so every person keeps a stable color.
+// Deterministic warm hue per name, so every person keeps a stable color.
+// Hue is pinned to the peach/coral family (8–43°) to match the palette.
 function avatarColor(name) {
   let hash = 0;
   for (let i = 0; i < name.length; i++) {
     hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
   }
-  return `hsl(${hash % 360}, 58%, 62%)`;
+  const hue = 8 + (hash % 36);
+  const light = 56 + (hash % 9);
+  return `hsl(${hue}, 62%, ${light}%)`;
 }
 
 function updateMeAvatar() {
