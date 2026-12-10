@@ -21,8 +21,8 @@ workspace already uses it on another project. Neon's free tier has no expiry.
   It is still available in git history: `git show HEAD~1:requirements.txt`.
 - `.env.example` — documents every environment variable.
 - `render.yaml` — Blueprint for the web service (no database block; the
-  `DATABASE_*` values are `sync: false` so you fill them in once in the Render
-  dashboard and future syncs never overwrite them).
+  `DATABASE_*` credentials live only in the Render dashboard, so blueprint
+  syncs never overwrite them and no secrets sit in git).
 
 ## Step 1 — Create the Neon database (free)
 
@@ -39,7 +39,9 @@ workspace already uses it on another project. Neon's free tier has no expiry.
    **Manual sync**. Render reads `render.yaml` and creates the web service
    `chat-with-websocket` (free plan). No database is created.
 3. `SECRET_KEY`, `ALGORITHM`, `EXPIRATION_TIME`, `CORS_ORIGINS` and
-   `DATABASE_SSL_MODE=require` are set automatically.
+   `DATABASE_SSL_MODE=require` are set automatically. The `DATABASE_*`
+   variables are deliberately absent from `render.yaml` — you add them by
+   hand in Step 3, and blueprint syncs never overwrite them.
 
 ## Step 3 — Wire the database
 

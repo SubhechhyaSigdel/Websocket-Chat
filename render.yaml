@@ -3,9 +3,9 @@
 # database per workspace and this workspace already uses it on another project.
 #
 # Deploy: push this repo to GitHub, then in Render -> Blueprints -> Manual sync.
-# After the first sync, fill in the real DATABASE_* values on the service's
-# Environment page (they are marked sync: false, so future syncs won't
-# overwrite them).
+# After the first sync, add the DATABASE_* values on the service's
+# Environment page — they are not declared in this file, so future syncs
+# won't touch them.
 #
 # The frontend is served by this same service, so the whole app is
 # one free web service. Free services sleep after ~15 min of inactivity.
@@ -19,22 +19,11 @@ services:
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers
     healthCheckPath: /health
     envVars:
-      # --- Database (Neon) — set the real values in the Render dashboard ---
-      - key: DATABASE_HOSTNAME
-        value: ""
-        sync: false
-      - key: DATABASE_PORT
-        value: "5432"
-        sync: false
-      - key: DATABASE_NAME
-        value: ""
-        sync: false
-      - key: DATABASE_USERNAME
-        value: ""
-        sync: false
-      - key: DATABASE_PASSWORD
-        value: ""
-        sync: false
+      # DATABASE_HOSTNAME / DATABASE_PORT / DATABASE_NAME / DATABASE_USERNAME /
+      # DATABASE_PASSWORD are intentionally NOT declared here: they hold the
+      # external Neon credentials and are set on the service's Environment page
+      # in the Render dashboard (declared here, they could never be edited
+      # without being reverted by the next blueprint sync).
       - key: DATABASE_SSL_MODE
         value: require
       # --- Auth ---
