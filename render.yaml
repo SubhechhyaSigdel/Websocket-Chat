@@ -1,0 +1,55 @@
+# Render blueprint: one web service (FastAPI + static frontend) + managed Postgres.
+#
+# Deploy: push this repo to GitHub, then in Render -> New -> Blueprint,
+# select the repo. Render creates the database and wires DATABASE_* vars
+# into the service automatically.
+#
+# NOTE on the free database: Render allows one free Postgres per workspace
+# (1 GB, 256 MB RAM) but it EXPIRES 30 days after creation — upgrade it to a
+# paid instance before then, or point the service at an external database
+# (Neon/Supabase) by setting the DATABASE_* env vars manually instead.
+# See https://render.com/pricing
+
+services:
+  - type: web
+    name: chat-with-websocket
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_HOSTNAME
+        fromDatabase:
+          name: chat-db
+          property: host
+      - key: DATABASE_PORT
+        fromDatabase:
+          name: chat-db
+          property: port
+      - key: DATABASE_NAME
+        fromDatabase:
+          name: chat-db
+          property: database
+      - key: DATABASE_USERNAME
+        fromDatabase:
+          name: chat-db
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: chat-db
+          property: password
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALGORITHM
+        value: HS256
+      - key: EXPIRATION_TIME
+        value: "30"
+      # The frontend is served by this same service, so same-origin requests
+      # never hit CORS. Kept explicit in case you later split the frontend.
+      - key: CORS_ORIGINS
+        value: https://chat-with-websocket.onrender.com
+
+databases:
+  - name: chat-db
+    plan: free
