@@ -1,14 +1,14 @@
-# Render blueprint: one web service (FastAPI + static frontend) + managed Postgres.
+# Render blueprint: one web service (FastAPI + static frontend).
+# The database is EXTERNAL (Neon free tier) — Render allows only one free
+# database per workspace and this workspace already uses it on another project.
 #
-# Deploy: push this repo to GitHub, then in Render -> New -> Blueprint,
-# select the repo. Render creates the database and wires DATABASE_* vars
-# into the service automatically.
+# Deploy: push this repo to GitHub, then in Render -> Blueprints -> Manual sync.
+# After the first sync, fill in the real DATABASE_* values on the service's
+# Environment page (they are marked sync: false, so future syncs won't
+# overwrite them).
 #
-# NOTE on the free database: Render allows one free Postgres per workspace
-# (1 GB, 256 MB RAM) but it EXPIRES 30 days after creation — upgrade it to a
-# paid instance before then, or point the service at an external database
-# (Neon/Supabase) by setting the DATABASE_* env vars manually instead.
-# See https://render.com/pricing
+# The frontend is served by this same service, so the whole app is
+# one free web service. Free services sleep after ~15 min of inactivity.
 
 services:
   - type: web
@@ -19,26 +19,25 @@ services:
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers
     healthCheckPath: /health
     envVars:
+      # --- Database (Neon) — set the real values in the Render dashboard ---
       - key: DATABASE_HOSTNAME
-        fromDatabase:
-          name: chat-db
-          property: host
+        value: ""
+        sync: false
       - key: DATABASE_PORT
-        fromDatabase:
-          name: chat-db
-          property: port
+        value: "5432"
+        sync: false
       - key: DATABASE_NAME
-        fromDatabase:
-          name: chat-db
-          property: database
+        value: ""
+        sync: false
       - key: DATABASE_USERNAME
-        fromDatabase:
-          name: chat-db
-          property: user
+        value: ""
+        sync: false
       - key: DATABASE_PASSWORD
-        fromDatabase:
-          name: chat-db
-          property: password
+        value: ""
+        sync: false
+      - key: DATABASE_SSL_MODE
+        value: require
+      # --- Auth ---
       - key: SECRET_KEY
         generateValue: true
       - key: ALGORITHM
@@ -49,7 +48,3 @@ services:
       # never hit CORS. Kept explicit in case you later split the frontend.
       - key: CORS_ORIGINS
         value: https://chat-with-websocket.onrender.com
-
-databases:
-  - name: chat-db
-    plan: free

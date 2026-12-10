@@ -10,6 +10,9 @@ class Settings(BaseSettings):
     algorithm:str
     expiration_time:int
     cors_origins:str = "*"
+    # Optional SSL mode for the database connection (e.g. "require" for Neon).
+    # Empty means the driver default — local Postgres keeps working unchanged.
+    database_ssl_mode:str = ""
 
     class Config():
         env_file = ".env"
