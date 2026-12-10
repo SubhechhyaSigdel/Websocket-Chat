@@ -69,7 +69,7 @@ async function register(event) {
   const password = document.getElementById("reg-password").value;
 
   try {
-    const response = await fetch("http://127.0.0.1:8000/users/", {
+    const response = await fetch("/users/", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, email, password }),
@@ -100,7 +100,7 @@ async function login(event) {
     formData.append("username", email);
     formData.append("password", password);
 
-    const response = await fetch("http://127.0.0.1:8000/login", {
+    const response = await fetch("/login", {
       method: "POST",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
@@ -184,7 +184,9 @@ function connectWebSocket() {
   manualClose = false;
   setConnectionState(reconnectAttempt > 0 ? "reconnecting" : "connecting");
 
-  const sock = new WebSocket(`ws://127.0.0.1:8000/ws?token=${token}`);
+  // Same origin as the page: ws:// in dev, wss:// behind HTTPS in production.
+  const wsProto = window.location.protocol === "https:" ? "wss:" : "ws:";
+  const sock = new WebSocket(`${wsProto}//${window.location.host}/ws?token=${token}`);
   ws = sock;
 
   sock.onopen = function () {

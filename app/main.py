@@ -1,14 +1,23 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
+from sqlmodel import SQLModel
 import os
-from app import database, oauth2
+from app import database, oauth2, models
 from app.config import settings
 from app.router import websocket
 from . router import auth,users
 
-app=FastAPI()
+# There are no Alembic migration scripts yet, so create the tables on boot.
+# create_all is idempotent: existing tables are left untouched.
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    SQLModel.metadata.create_all(bind=database.engine)
+    yield
+
+app=FastAPI(lifespan=lifespan)
 
 # Enable CORS for frontend requests
 app.add_middleware(
