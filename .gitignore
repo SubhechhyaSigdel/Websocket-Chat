@@ -5,3 +5,5 @@ venv/
 .DS_Store
 uploads/
 .vercel/
+.vercel
+.env*
